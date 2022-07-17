@@ -26,17 +26,21 @@ Connection:set_line_terminator("\n\r") -- returns nothing
 ```
 Setting this value to an empty string or nil will mean your program will never receive a call back telling you a message is received. Rather it will just continue to add the incoming textual stream to the buffer until your game client probably locks up from lack of RAM capacity! 
 ### on_connect()
-The on_connect() function is used to set a function that will be called when the client connects. The function you provide will receive as it's first argument the connection object itself.
+The on_connect() function is used to set a function that will be called when the client connects or fails to connect. The function you provide will receive as it's first argument the connection object itself and as it's second argument an error message or nil
 
 **Usage:**
 ```lua
 Connection:on_connect(
-    function(conn) 
-        print("we are connected or not") 
+    function(conn, errmsg)
+        if errmsg then
+            print("failed to connect")
+        else
+            print("we are connected or not") 
+        end
     end
 )
 -- alternatively you can define your function elsewhere and send just a reference to it
-local function foo(conn)
+local function foo(conn, errormsg)
     print("we are connected or not")
 end
 
@@ -49,12 +53,12 @@ the on_disconnect function is used to set a function that will be called when th
 ```lua
 Connection:on_disconnect(
     function(conn) 
-        print("we are connected or not") 
+        print("we have disconnected") 
     end
 )
 -- alternatively you can define your function elsewhere and send just a reference to it
 local function foo(conn)
-    print("we are connected or not")
+    print("we have disconnected")
 end
 
 Connection:on_disconnect(foo)
