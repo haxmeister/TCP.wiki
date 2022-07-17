@@ -1,15 +1,20 @@
 # Available functions
 The library provides the following functions which are implemented as "methods". This means these functions are called using the `object:functionName()` syntax and are designed to pass and receive the associated object back and forth
 ### new()
-The new() function accepts an optional table as an argument and returns a new client connection object. It does not connect or do anything until it's instructed to do so with the other methods. You can set the call backs and other parameters by placing them in a table as an argument or not at all... if you do not send a table to set some parameters, certain things will be set to defaults to avoid errors.
+The new() function accepts a table with a host and port as an argument and returns a new client connection object. It does not connect or do anything until it's instructed to do so with the other methods. You can set the call backs and other parameters by placing them in a table as an argument or not at all... if you do not set some parameters, they will be set to defaults to avoid errors.
 
 **Usage:**
 ```lua
 -- create the object to be modified later using the other functions
-local connection = TCP.client.new()
+local connection = TCP.client.new {
+    ['host'] = '0.0.0.0',
+    ['port'] = 1111
+}
 
 -- alternatively create the object with all the parameters or some of the parameters set:
 local connection = TCP.client.new {
+    ['host']     = '0.0.0.0',
+    ['port']     = 1111,
     ['debug']    = true,         -- optional, defaults to false
     ['line_end'] = "\n",         -- optional, defaults to "\n"
     ['onCon']    = somefunction, -- optional but defaults to a blank function
